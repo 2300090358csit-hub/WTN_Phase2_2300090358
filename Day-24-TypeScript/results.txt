@@ -1,0 +1,8 @@
+
+> start
+> tsc student.ts --strict --target es2022 --skipLibCheck && node student.js
+
+1 · Anu Rao · CSIT · 91 · Pass
+2 · Ravi Kumar · IT · 38 · Fail
+3 · Meera Das · ECE · 93 · Pass
+Class average: 74.00

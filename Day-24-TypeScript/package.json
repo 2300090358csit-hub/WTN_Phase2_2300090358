@@ -1,0 +1,1 @@
+{"name":"wtn-typescript","private":true,"scripts":{"start":"tsc student.ts --strict --target es2022 --skipLibCheck && node student.js"},"devDependencies":{"typescript":"5.8.3"}}
