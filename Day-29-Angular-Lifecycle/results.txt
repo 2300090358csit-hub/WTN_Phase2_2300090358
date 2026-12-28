@@ -1,0 +1,2 @@
+Production build passed. Chromium verification passed.
+Filter, removal and recreation passed. Observed ['ngOnInit', 'ngOnChanges', 'ngDoCheck', 'ngAfterContentInit', 'ngAfterContentChecked', 'ngAfterViewInit', 'ngAfterViewChecked', 'ngOnDestroy']
