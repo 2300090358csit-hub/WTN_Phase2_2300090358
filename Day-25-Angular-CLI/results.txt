@@ -1,0 +1,2 @@
+Production build passed. Chromium verification passed.
+Header, Home, Student and Footer rendered. Asset loaded.

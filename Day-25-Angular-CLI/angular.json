@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "portal": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "index.html",
+            "outputPath": "dist",
+            "tsConfig": "tsconfig.json",
+            "styles": [
+              "style.css"
+            ],
+            "polyfills": [
+              "zone.js"
+            ],
+            "optimization": false,
+            "sourceMap": false,
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets"
+              }
+            ]
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "portal:build",
+            "proxyConfig": "proxy.json"
+          }
+        }
+      }
+    }
+  }
+}
