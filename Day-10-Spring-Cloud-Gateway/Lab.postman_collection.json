@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Day-10-Spring-Cloud-Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST students",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": 1, \"name\": \"Anu\", \"departmentId\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"name\": \"Anu\", \"departmentId\": 1}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()[0]).to.eql({\"id\": 1, \"name\": \"Anu\", \"departmentId\": 1}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET students/1",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"name\": \"Anu\", \"departmentId\": 1}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST courses",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": 1, \"title\": \"Java\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"title\": \"Java\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET courses",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()[0]).to.eql({\"id\": 1, \"title\": \"Java\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET courses/1",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"title\": \"Java\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST marks",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/marks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": 1, \"studentId\": 1, \"courseId\": 1, \"score\": 91}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"studentId\": 1, \"courseId\": 1, \"score\": 91}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET marks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()[0]).to.eql({\"id\": 1, \"studentId\": 1, \"courseId\": 1, \"score\": 91}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET marks/1",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Record matches\", () => pm.expect(pm.response.json()).to.eql({\"id\": 1, \"studentId\": 1, \"courseId\": 1, \"score\": 91}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

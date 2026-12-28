@@ -1,0 +1,11 @@
+Eureka dashboard: STUDENT-SERVICE, COURSE-SERVICE, MARKS-SERVICE
+Newman: 9 requests, 18 assertions passed
+GET http://localhost:8080/api/students/1 -> 200 {"id":1,"name":"Anu","departmentId":1}
+Direct http://localhost:8081/students/1 -> identical JSON
+GET http://localhost:8080/api/courses/1 -> 200 {"id":1,"title":"Java"}
+Direct http://localhost:8082/courses/1 -> identical JSON
+GET http://localhost:8080/api/marks/1 -> 200 {"id":1,"studentId":1,"courseId":1,"score":91}
+Direct http://localhost:8083/marks/1 -> identical JSON
+POST /marks with unknown studentId -> 404
+POST /marks with unknown courseId -> 404
+Day 10 verification passed

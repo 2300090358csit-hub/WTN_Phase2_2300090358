@@ -1,0 +1,70 @@
+newman
+
+Day-10-Spring-Cloud-Gateway
+
+→ POST students
+  POST http://localhost:8080/api/students [201 Created, 159B, 91ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET students
+  GET http://localhost:8080/api/students [200 OK, 156B, 12ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET students/1
+  GET http://localhost:8080/api/students/1 [200 OK, 154B, 17ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST courses
+  POST http://localhost:8080/api/courses [201 Created, 144B, 40ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET courses
+  GET http://localhost:8080/api/courses [200 OK, 141B, 12ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET courses/1
+  GET http://localhost:8080/api/courses/1 [200 OK, 139B, 19ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST marks
+  POST http://localhost:8080/api/marks [201 Created, 167B, 184ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET marks
+  GET http://localhost:8080/api/marks [200 OK, 164B, 14ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET marks/1
+  GET http://localhost:8080/api/marks/1 [200 OK, 162B, 17ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 9 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 9 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                18 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 552ms                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 327B (approx)                              │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 45ms [min: 12ms, max: 184ms, s.d.: 54ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:1173) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
