@@ -1,0 +1,76 @@
+Day 04 | POST /students
+{
+    "studentId": 1,
+    "studentName": "Anu",
+    "email": "Anu@example.org",
+    "marks": 88,
+    "department": {
+        "id": 1,
+        "name": "CSIT"
+    },
+    "address": {
+        "id": 3,
+        "city": "Guntur"
+    },
+    "courses": [
+        {
+            "id": 1,
+            "title": "Java"
+        },
+        {
+            "id": 2,
+            "title": "SQL"
+        }
+    ]
+}
+{
+    "studentId": 2,
+    "studentName": "Bina",
+    "email": "Bina@example.org",
+    "marks": 95,
+    "department": {
+        "id": 1,
+        "name": "CSIT"
+    },
+    "address": {
+        "id": 4,
+        "city": "Guntur"
+    },
+    "courses": [
+        {
+            "id": 1,
+            "title": "Java"
+        },
+        {
+            "id": 2,
+            "title": "SQL"
+        }
+    ]
+}
+MySQL | studentdb
++-----------+
+| VERSION() |
++-----------+
+| 8.4.13    |
++-----------+
++------------+------------------+-------+--------------+------------+---------------+
+| student_id | email            | marks | student_name | address_id | department_id |
++------------+------------------+-------+--------------+------------+---------------+
+|          1 | Anu@example.org  |    88 | Anu          |          3 |             1 |
+|          2 | Bina@example.org |    95 | Bina         |          4 |             1 |
++------------+------------------+-------+--------------+------------+---------------+
++--------------+------+--------+-------+
+| student_name | name | city   | title |
++--------------+------+--------+-------+
+| Anu          | CSIT | Guntur | Java  |
+| Anu          | CSIT | Guntur | SQL   |
+| Bina         | CSIT | Guntur | Java  |
+| Bina         | CSIT | Guntur | SQL   |
++--------------+------+--------+-------+
+POST /students | invalid input
+{"email":"must be a well-formed email address","marks":"Marks must be between 0 and 100","studentName":"must not be blank"}
+HTTP 400
+
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.531 s -- in in.wtn.StudentApiTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
