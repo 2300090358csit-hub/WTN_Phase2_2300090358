@@ -1,0 +1,7 @@
+Newman: 5 requests passed
+{'courses': [{'id': 1, 'title': 'Java'}], 'fallback': False, 'state': 'CLOSED'}
+{'message': 'Course catalog temporarily unavailable. Please retry later.', 'courses': [], 'state': 'OPEN', 'fallback': True}
+{'message': 'Course catalog temporarily unavailable. Please retry later.', 'courses': [], 'state': 'OPEN', 'fallback': True}
+{'message': 'Course catalog temporarily unavailable. Please retry later.', 'courses': [], 'state': 'OPEN', 'fallback': True}
+{'state': 'HALF_OPEN'}
+{'courses': [{'id': 1, 'title': 'Java'}], 'fallback': False, 'state': 'CLOSED'}

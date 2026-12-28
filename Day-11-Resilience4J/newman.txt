@@ -1,0 +1,43 @@
+newman
+
+Day-11-Resilience4J
+
+→ POST 8081/students
+  POST http://localhost:8081/students [201 Created, 207B, 108ms]
+  ✓  Expected status
+
+→ GET 8081/students/1
+  GET http://localhost:8081/students/1 [200 OK, 202B, 18ms]
+  ✓  Expected status
+
+→ POST 8082/courses
+  POST http://localhost:8082/courses [201 Created, 192B, 87ms]
+  ✓  Expected status
+
+→ GET 8081/students/courses
+  GET http://localhost:8081/students/courses [200 OK, 235B, 91ms]
+  ✓  Expected status
+
+→ GET 8081/students/circuit
+  GET http://localhost:8081/students/circuit [200 OK, 182B, 11ms]
+  ✓  Expected status
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 5 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 5 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 5 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 432ms                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 188B (approx)                              │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 63ms [min: 11ms, max: 108ms, s.d.: 40ms] │
+└─────────────────────────────────────────────────────────────────┘
