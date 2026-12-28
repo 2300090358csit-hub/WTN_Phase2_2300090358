@@ -1,0 +1,2 @@
+Production build passed. Chromium verification passed.
+Navigation, HTTP directory, dynamic detail and registration through MySQL passed.
