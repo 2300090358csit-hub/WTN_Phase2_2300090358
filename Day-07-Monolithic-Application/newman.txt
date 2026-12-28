@@ -1,0 +1,85 @@
+newman
+
+Day-07-Monolithic-Application
+
+→ POST departments
+  POST http://localhost:8080/departments [201 Created, 191B, 119ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET departments
+  GET http://localhost:8080/departments [200 OK, 188B, 17ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET departments/1
+  GET http://localhost:8080/departments/1 [200 OK, 186B, 18ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST students
+  POST http://localhost:8080/students [201 Created, 207B, 13ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET students
+  GET http://localhost:8080/students [200 OK, 204B, 7ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET students/1
+  GET http://localhost:8080/students/1 [200 OK, 202B, 8ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST courses
+  POST http://localhost:8080/courses [201 Created, 192B, 14ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET courses
+  GET http://localhost:8080/courses [200 OK, 189B, 7ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET courses/1
+  GET http://localhost:8080/courses/1 [200 OK, 187B, 8ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST marks
+  POST http://localhost:8080/marks [201 Created, 215B, 16ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET marks
+  GET http://localhost:8080/marks [200 OK, 212B, 7ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET marks/1
+  GET http://localhost:8080/marks/1 [200 OK, 210B, 8ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                12 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                12 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                24 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 485ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 395B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 20ms [min: 7ms, max: 119ms, s.d.: 30ms] │
+└────────────────────────────────────────────────────────────────┘
+(node:272) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
