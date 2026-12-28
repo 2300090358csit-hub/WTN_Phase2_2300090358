@@ -1,0 +1,49 @@
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentName": "Anu",
+  "department": "CSIT",
+  "email": "anu@example.org",
+  "marks": 88
+}
+
+###
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentName": "Bina",
+  "department": "CSIT",
+  "email": "bina@example.org",
+  "marks": 95
+}
+
+###
+GET http://localhost:8080/students
+
+###
+GET http://localhost:8080/students?department=CSIT
+
+###
+GET http://localhost:8080/students/by-name?name=Anu
+
+###
+GET http://localhost:8080/students/above?marks=80
+
+###
+GET http://localhost:8080/students/1
+
+###
+PUT http://localhost:8080/students/1
+Content-Type: application/json
+
+{
+  "studentName": "Anu",
+  "department": "CSIT",
+  "email": "anu@example.org",
+  "marks": 92
+}
+
+###
+DELETE http://localhost:8080/students/1
