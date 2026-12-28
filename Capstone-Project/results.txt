@@ -1,0 +1,21 @@
+Admin form rejected missing fields, then registered Meera. Kafka notification appeared.
+Faculty created Data Science. Score 105 was blocked and 86 saved.
+Student #1 saw only the Java score of 91, not student #2’s 86.
++-----------+--------------+-------+
+| name      | title        | score |
++-----------+--------------+-------+
+| Anu Rao   | Java         |    91 |
+| Meera Das | Data Science |    86 |
++-----------+--------------+-------+
++--------------+---------------+
+| title        | average_score |
++--------------+---------------+
+| Java         |         91.00 |
+| Data Science |         86.00 |
++--------------+---------------+
++----+-----------+
+| id | name      |
++----+-----------+
+|  1 | Anu Rao   |
+|  2 | Meera Das |
++----+-----------+

@@ -1,0 +1,7 @@
+Course service available, stopped, waiting six seconds, then restarted.
+{'state': 'CLOSED', 'fallback': False, 'courses': [{'id': 1, 'title': 'Java'}, {'id': 2, 'title': 'Data Science'}]}
+{'fallback': True, 'state': 'OPEN', 'courses': [], 'message': 'Course catalog temporarily unavailable. Please retry later.'}
+{'fallback': True, 'state': 'OPEN', 'courses': [], 'message': 'Course catalog temporarily unavailable. Please retry later.'}
+{'fallback': True, 'state': 'OPEN', 'courses': [], 'message': 'Course catalog temporarily unavailable. Please retry later.'}
+{'state': 'HALF_OPEN'}
+{'state': 'CLOSED', 'fallback': False, 'courses': [{'id': 1, 'title': 'Java'}, {'id': 2, 'title': 'Data Science'}]}
