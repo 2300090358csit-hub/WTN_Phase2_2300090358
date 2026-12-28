@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Anu Rao",
+    "department": "CSIT",
+    "marks": 81
+  },
+  {
+    "id": 2,
+    "name": "Ravi Kumar",
+    "department": "CSIT",
+    "marks": 82
+  },
+  {
+    "id": 3,
+    "name": "Meera Das",
+    "department": "CSIT",
+    "marks": 83
+  }
+]
