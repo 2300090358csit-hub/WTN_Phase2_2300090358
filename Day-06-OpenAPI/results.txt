@@ -1,0 +1,7 @@
+Swagger UI: 8 operations
+POST http://localhost:8080/students -> 201
+GET http://localhost:8080/students?page=0&size=20 -> 200
+GET http://localhost:8080/students/1 -> 200
+PUT http://localhost:8080/students/1 -> 200
+DELETE http://localhost:8080/students/1 -> 204
+Day 6 verification passed
