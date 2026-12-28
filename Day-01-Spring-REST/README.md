@@ -39,19 +39,28 @@ The records are stored in memory and reset on restart. MySQL and full validation
 ## Daily submission evidence
 
 - `src/`: complete source code and integration test
-- `screenshots/`: execution evidence (pending successful execution)
+- `screenshots/`: genuine execution evidence from GitHub Actions and Newman
 - `README.md`: objective, run commands, endpoint details and expected output
 - `Student-Management.postman_collection.json`: API collection
-- GitHub Actions: automates Maven verification after the repository is uploaded.
+- GitHub Actions: runs Maven verification and the Postman collection through Newman against a live Spring Boot instance.
 
-### Screenshot checklist
-1. Application successfully started on port 8080.
-2. POST request returning 201 and student details.
-3. GET requests returning 200 (all records and an individual record).
-4. PUT request returning 200 with the changed marks.
-5. DELETE request returning 204, followed by GET returning 404.
+### Execution results
+Verified in GitHub Actions on December 28, 2026.
 
-### Verification status
-Local execution has not yet been verified because access to required Maven
-dependencies failed. The Postman collection has not been executed. The screenshot
-folder is deliberately not populated with simulated results.
+| Request | Actual HTTP status | Outcome |
+|---|---|---|
+| POST /students | 201 Created | PASS |
+| GET /students | 200 OK | PASS |
+| GET /students/101 | 200 OK | PASS |
+| PUT /students/101 | 200 OK | PASS |
+| DELETE /students/101 | 204 No Content | PASS |
+| GET /students/101 after deletion | 404 Not Found | PASS |
+
+- Maven verification: successful.
+- Newman (Postman CLI runner): 6 requests and 6 assertions, 0 failures.
+- Local Maven downloads were unavailable in the preparation environment, so verification was performed on GitHub Actions.
+- Screenshots show captured CI output, not the Postman desktop application.
+
+[Successful workflow run](https://github.com/2300090358csit-hub/WTN-FullStack-Practice/actions/runs/52243200650)
+
+[REST requests screenshot](screenshots/01-rest-api-requests.jpg) | [Test summary screenshot](screenshots/02-postman-test-summary.jpg)
