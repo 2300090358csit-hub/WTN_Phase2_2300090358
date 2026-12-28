@@ -1,0 +1,67 @@
+newman
+
+Day-13-Backend-Mini-Project
+
+→ POST 8080/api/students
+  POST http://localhost:8080/api/students [201 Created, 159B, 1365ms]
+  ✓  Expected status
+
+→ GET 8080/api/students/1
+  GET http://localhost:8080/api/students/1 [200 OK, 154B, 44ms]
+  ✓  Expected status
+
+→ POST 8080/api/courses
+  POST http://localhost:8080/api/courses [201 Created, 144B, 80ms]
+  ✓  Expected status
+
+→ GET 8080/api/students/courses
+  GET http://localhost:8080/api/students/courses [200 OK, 187B, 68ms]
+  ✓  Expected status
+
+→ GET 8080/api/students/circuit
+  GET http://localhost:8080/api/students/circuit [200 OK, 134B, 20ms]
+  ✓  Expected status
+
+→ GET 8080/api/marks/registrations
+  GET http://localhost:8080/api/marks/registrations [200 OK, 139B, 36ms]
+  ✓  Expected status
+
+→ POST 8080/api/marks
+  POST http://localhost:8080/api/marks [201 Created, 167B, 263ms]
+  ✓  Expected status
+
+→ GET 8080/api/marks/1
+  GET http://localhost:8080/api/marks/1 [200 OK, 162B, 32ms]
+  ✓  Expected status
+
+→ POST 8080/api/students
+  POST http://localhost:8080/api/students [409 Conflict, 218B, 128ms]
+  ✓  Expected status
+
+→ POST 8080/api/marks
+  POST http://localhost:8080/api/marks [400 Bad Request, 221B, 61ms]
+  ✓  Expected status
+
+→ GET 8080/api/students/999
+  GET http://localhost:8080/api/students/999 [404 Not Found, 224B, 22ms]
+  ✓  Expected status
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  11 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  11 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   0 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  11 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 2.4s                                           │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 596B (approx)                                 │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 192ms [min: 20ms, max: 1365ms, s.d.: 376ms] │
+└────────────────────────────────────────────────────────────────────┘

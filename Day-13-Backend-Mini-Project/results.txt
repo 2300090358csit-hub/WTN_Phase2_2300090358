@@ -1,0 +1,25 @@
+Apache Kafka KRaft broker started | student-events
+OpenAPI: /students, /students/{id}, /students/courses, /students/circuit
+OpenAPI: /courses, /courses/{id}
+OpenAPI: /marks, /marks/{id}, /marks/registrations
+Newman: 11 requests passed
+{'courses': [{'id': 1, 'title': 'Java'}], 'fallback': False, 'state': 'CLOSED'}
+Marks service received registration: [{"id":1,"name":"Anu"}]
+student-events received: 1 / Anu
++------+-------+-------+
+| name | title | score |
++------+-------+-------+
+| Anu  | Java  |    91 |
++------+-------+-------+
++-------+---------------+
+| title | average_score |
++-------+---------------+
+| Java  |         91.00 |
++-------+---------------+
++----+------+
+| id | name |
++----+------+
+|  1 | Anu  |
++----+------+
+
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.195 s -- in lab.student.StudentServiceTest
