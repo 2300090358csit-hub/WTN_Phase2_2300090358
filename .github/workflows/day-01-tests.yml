@@ -26,3 +26,17 @@ jobs:
           cache: maven
           cache-dependency-path: Day-01-Spring-REST/pom.xml
       - run: mvn --batch-mode verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Postman collection against live Spring Boot API
+        run: |
+          set -euo pipefail
+          java -jar target/student-management-1.0.0.jar > application.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 http://localhost:8080/students; then
+            cat application.log
+            exit 1
+          fi
+          npx --yes newman@6.2.1 run Student-Management.postman_collection.json --reporters cli
