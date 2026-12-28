@@ -1,0 +1,4 @@
+Apache Kafka KRaft broker started | student-events
+Newman: 3 requests passed
+Marks service received registration: [{"id":1,"name":"Anu"}]
+student-events received: 1 / Anu
