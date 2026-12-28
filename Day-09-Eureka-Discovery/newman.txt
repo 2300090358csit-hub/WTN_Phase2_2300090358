@@ -1,0 +1,70 @@
+newman
+
+Day-09-Eureka-Discovery
+
+→ POST students
+  POST http://localhost:8081/students [201 Created, 207B, 71ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET students
+  GET http://localhost:8081/students [200 OK, 204B, 9ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET students/1
+  GET http://localhost:8081/students/1 [200 OK, 202B, 22ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST courses
+  POST http://localhost:8082/courses [201 Created, 192B, 42ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET courses
+  GET http://localhost:8082/courses [200 OK, 189B, 23ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET courses/1
+  GET http://localhost:8082/courses/1 [200 OK, 187B, 18ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ POST marks
+  POST http://localhost:8083/marks [201 Created, 215B, 184ms]
+  ✓  HTTP 201
+  ✓  Record matches
+
+→ GET marks
+  GET http://localhost:8083/marks [200 OK, 212B, 8ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+→ GET marks/1
+  GET http://localhost:8083/marks/1 [200 OK, 210B, 18ms]
+  ✓  HTTP 200
+  ✓  Record matches
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 9 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 9 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                18 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 582ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 327B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 43ms [min: 8ms, max: 184ms, s.d.: 52ms] │
+└────────────────────────────────────────────────────────────────┘
+(node:815) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
