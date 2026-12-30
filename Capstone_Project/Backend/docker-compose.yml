@@ -1,0 +1,353 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: rentwheels-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_me_root_password_123}
+      MYSQL_USER: ${MYSQL_USER:-rentwheels}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./infrastructure/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-change_me_root_password_123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - rentwheels-net
+
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: rentwheels-kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:29092,CONTROLLER://:9093,PLAINTEXT_HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    networks:
+      - rentwheels-net
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: rentwheels-kafka-ui
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_CLUSTERS_0_NAME: rentwheels-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    ports:
+      - "8090:8080"
+    networks:
+      - rentwheels-net
+
+  discovery-server:
+    build:
+      context: ./services/discovery-server
+    container_name: rentwheels-discovery
+    restart: unless-stopped
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8761/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks:
+      - rentwheels-net
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+    container_name: rentwheels-gateway
+    restart: unless-stopped
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8080:8080"
+    networks:
+      - rentwheels-net
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+    container_name: rentwheels-auth
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/auth_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      JWT_ACCESS_EXPIRATION_MS: ${JWT_ACCESS_EXPIRATION_MS:-900000}
+      JWT_REFRESH_EXPIRATION_MS: ${JWT_REFRESH_EXPIRATION_MS:-604800000}
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@rentwheels.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@12345}
+      SEED_STAFF_EMAIL: ${SEED_STAFF_EMAIL:-staff@rentwheels.com}
+      SEED_STAFF_PASSWORD: ${SEED_STAFF_PASSWORD:-Staff@12345}
+      SEED_CUSTOMER_EMAIL: ${SEED_CUSTOMER_EMAIL:-customer@rentwheels.com}
+      SEED_CUSTOMER_PASSWORD: ${SEED_CUSTOMER_PASSWORD:-Customer@12345}
+    ports:
+      - "8081:8081"
+    networks:
+      - rentwheels-net
+
+  user-service:
+    build:
+      context: ./services/user-service
+    container_name: rentwheels-user
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/user_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      UPLOAD_DIR: /app/uploads/documents
+    volumes:
+      - user_uploads:/app/uploads/documents
+    ports:
+      - "8082:8082"
+    networks:
+      - rentwheels-net
+
+  vehicle-service:
+    build:
+      context: ./services/vehicle-service
+    container_name: rentwheels-vehicle
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/vehicle_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      UPLOAD_DIR: /app/uploads/vehicles
+    volumes:
+      - vehicle_uploads:/app/uploads/vehicles
+    ports:
+      - "8083:8083"
+    networks:
+      - rentwheels-net
+
+  booking-service:
+    build:
+      context: ./services/booking-service
+    container_name: rentwheels-booking
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/booking_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      BOOKING_TAX_RATE: ${BOOKING_TAX_RATE:-0.18}
+      BOOKING_EXPIRY_MINUTES: ${BOOKING_EXPIRY_MINUTES:-15}
+    ports:
+      - "8084:8084"
+    networks:
+      - rentwheels-net
+
+  payment-service:
+    build:
+      context: ./services/payment-service
+    container_name: rentwheels-payment
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/payment_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-MOCK}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_mock}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-mock_secret_key_rentwheels}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-mock_webhook_secret_rentwheels}
+    ports:
+      - "8085:8085"
+    networks:
+      - rentwheels-net
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+    container_name: rentwheels-notification
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/notification_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-noreply@rentwheels.local}
+    ports:
+      - "8086:8086"
+    networks:
+      - rentwheels-net
+
+  review-service:
+    build:
+      context: ./services/review-service
+    container_name: rentwheels-review
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/review_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+    ports:
+      - "8087:8087"
+    networks:
+      - rentwheels-net
+
+  maintenance-service:
+    build:
+      context: ./services/maintenance-service
+    container_name: rentwheels-maintenance
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/maintenance_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-rentwheels}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change_me_db_password_123}
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+    ports:
+      - "8088:8088"
+    networks:
+      - rentwheels-net
+
+  reporting-service:
+    build:
+      context: ./services/reporting-service
+    container_name: rentwheels-reporting
+    restart: unless-stopped
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+    ports:
+      - "8089:8089"
+    networks:
+      - rentwheels-net
+
+  frontend:
+    build:
+      context: ../Frontend/rentwheels-client
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_PAYMENT_PROVIDER: ${VITE_PAYMENT_PROVIDER:-MOCK}
+        VITE_RAZORPAY_KEY_ID: ${VITE_RAZORPAY_KEY_ID:-rzp_test_mock}
+    container_name: rentwheels-frontend
+    restart: unless-stopped
+    depends_on:
+      - api-gateway
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - rentwheels-net
+
+volumes:
+  mysql_data:
+  kafka_data:
+  user_uploads:
+  vehicle_uploads:
+
+networks:
+  rentwheels-net:
+    driver: bridge

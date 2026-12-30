@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .rw-card {
+    @apply bg-white rounded-xl border border-steel-200 shadow-sm;
+  }
+  .rw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .rw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-steel-300 bg-white px-4 py-2.5 text-sm font-semibold text-steel-700 transition hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-navy-500/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .rw-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .rw-input {
+    @apply w-full rounded-lg border border-steel-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-steel-400 transition focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-500/20;
+  }
+  .rw-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-steel-600 mb-1.5;
+  }
+}

@@ -1,0 +1,22 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: reporting-service
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+app:
+  jwt:
+    secret: ${JWT_SECRET:change_me_to_a_long_random_256bit_secret_key_for_rentwheels_2026}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

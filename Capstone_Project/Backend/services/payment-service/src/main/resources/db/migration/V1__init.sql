@@ -1,0 +1,60 @@
+CREATE TABLE payments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    payment_reference VARCHAR(48) NOT NULL UNIQUE,
+    booking_id BIGINT NOT NULL,
+    booking_code VARCHAR(32) NOT NULL,
+    customer_id BIGINT NOT NULL,
+    customer_name VARCHAR(120),
+    customer_email VARCHAR(160),
+    idempotency_key VARCHAR(100) NOT NULL UNIQUE,
+    provider VARCHAR(24) NOT NULL,
+    provider_order_id VARCHAR(80) NOT NULL UNIQUE,
+    provider_payment_id VARCHAR(80),
+    provider_signature VARCHAR(255),
+    amount DECIMAL(10, 2) NOT NULL,
+    currency VARCHAR(10) NOT NULL DEFAULT 'INR',
+    payment_method VARCHAR(40),
+    status VARCHAR(32) NOT NULL,
+    failure_reason VARCHAR(500),
+    paid_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_payments_booking (booking_id),
+    INDEX idx_payments_customer (customer_id),
+    INDEX idx_payments_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE refunds (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    refund_reference VARCHAR(48) NOT NULL UNIQUE,
+    payment_id BIGINT NOT NULL,
+    booking_id BIGINT NOT NULL,
+    customer_id BIGINT NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
+    reason VARCHAR(500),
+    status VARCHAR(24) NOT NULL,
+    processed_by BIGINT,
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_refund_payment FOREIGN KEY (payment_id) REFERENCES payments(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE invoices (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    invoice_number VARCHAR(48) NOT NULL UNIQUE,
+    booking_id BIGINT NOT NULL,
+    booking_code VARCHAR(32) NOT NULL,
+    vehicle_name VARCHAR(140),
+    customer_name VARCHAR(120),
+    customer_email VARCHAR(160),
+    payment_id BIGINT NOT NULL,
+    customer_id BIGINT NOT NULL,
+    subtotal DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    discount_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    tax_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    deposit_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    extra_charges DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    total_amount DECIMAL(10, 2) NOT NULL,
+    issued_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_invoice_payment FOREIGN KEY (payment_id) REFERENCES payments(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
