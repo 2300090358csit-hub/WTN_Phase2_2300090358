@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "Day 01 - Student CRUD verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Reject zero ID",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 0,\n  \"studentName\": \"Anu Rao\",\n  \"department\": \"CSIT\",\n  \"email\": \"anu@example.org\",\n  \"marks\": 82.5\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"id\", Math.floor(100000000 + Math.random() * 900000000));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create a student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": {{id}},\n  \"studentName\": \"Anu Rao\",\n  \"department\": \"CSIT\",\n  \"email\": \"anu@example.org\",\n  \"marks\": 82.5\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.equal({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu Rao\", \"department\": \"CSIT\", \"email\": \"anu@example.org\", \"marks\": 82.5}));",
+              "if (pm.response.code !== 201) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find the new record in the directory",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.include({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu Rao\", \"department\": \"CSIT\", \"email\": \"anu@example.org\", \"marks\": 82.5}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.equal({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu Rao\", \"department\": \"CSIT\", \"email\": \"anu@example.org\", \"marks\": 82.5}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate ID",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": {{id}},\n  \"studentName\": \"Anu R.\",\n  \"department\": \"CSE\",\n  \"email\": \"anu.r@example.org\",\n  \"marks\": 96\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm duplicate did not overwrite the original",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.equal({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu Rao\", \"department\": \"CSIT\", \"email\": \"anu@example.org\", \"marks\": 82.5}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update the student",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/students/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": {{id}},\n  \"studentName\": \"Anu R.\",\n  \"department\": \"CSE\",\n  \"email\": \"anu.r@example.org\",\n  \"marks\": 96\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.equal({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu R.\", \"department\": \"CSE\", \"email\": \"anu.r@example.org\", \"marks\": 96}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read back the updated fields",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"All five fields match\", () => pm.expect(pm.response.json()).to.deep.equal({\"studentId\": Number(pm.variables.get(\"id\")), \"studentName\": \"Anu R.\", \"department\": \"CSE\", \"email\": \"anu.r@example.org\", \"marks\": 96}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete the test record",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Empty response body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify deleted ID is missing",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Updates cannot recreate missing records",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/students/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": {{id}},\n  \"studentName\": \"Anu R.\",\n  \"department\": \"CSE\",\n  \"email\": \"anu.r@example.org\",\n  \"marks\": 96\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat delete returns not found",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify cleanup in the directory",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Deleted ID absent\", () => pm.expect(pm.response.json().map(s => s.studentId)).not.to.include(Number(pm.variables.get(\"id\"))));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

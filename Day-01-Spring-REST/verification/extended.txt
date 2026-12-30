@@ -1,0 +1,83 @@
+newman
+
+Day 01 - Student CRUD verification
+
+→ Reject zero ID
+  POST http://localhost:8080/students [400 Bad Request, 103B, 40ms]
+  ✓  HTTP 400
+
+→ Create a student
+  POST http://localhost:8080/students [201 Created, 275B, 12ms]
+  ✓  HTTP 201
+  ✓  All five fields match
+
+→ Find the new record in the directory
+  GET http://localhost:8080/students [200 OK, 272B, 24ms]
+  ✓  HTTP 200
+  ✓  All five fields match
+
+→ Read the student by ID
+  GET http://localhost:8080/students/373754439 [200 OK, 270B, 9ms]
+  ✓  HTTP 200
+  ✓  All five fields match
+
+→ Reject duplicate ID
+  POST http://localhost:8080/students [409 Conflict, 129B, 30ms]
+  ✓  HTTP 409
+
+→ Confirm duplicate did not overwrite the original
+  GET http://localhost:8080/students/373754439 [200 OK, 270B, 30ms]
+  ✓  HTTP 200
+  ✓  All five fields match
+
+→ Update the student
+  PUT http://localhost:8080/students/373754439 [200 OK, 270B, 13ms]
+  ✓  HTTP 200
+  ✓  All five fields match
+
+→ Read back the updated fields
+  GET http://localhost:8080/students/373754439 [200 OK, 270B, 9ms]
+  ✓  HTTP 200
+  ✓  All five fields match
+
+→ Delete the test record
+  DELETE http://localhost:8080/students/373754439 [204 No Content, 112B, 21ms]
+  ✓  HTTP 204
+  ✓  Empty response body
+
+→ Verify deleted ID is missing
+  GET http://localhost:8080/students/373754439 [404 Not Found, 130B, 10ms]
+  ✓  HTTP 404
+
+→ Updates cannot recreate missing records
+  PUT http://localhost:8080/students/373754439 [404 Not Found, 130B, 10ms]
+  ✓  HTTP 404
+
+→ Repeat delete returns not found
+  DELETE http://localhost:8080/students/373754439 [404 Not Found, 130B, 8ms]
+  ✓  HTTP 404
+
+→ Verify cleanup in the directory
+  GET http://localhost:8080/students [200 OK, 166B, 11ms]
+  ✓  HTTP 200
+  ✓  Deleted ID absent
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               13 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               13 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               21 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 730ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 640B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 17ms [min: 8ms, max: 40ms, s.d.: 10ms] │
+└───────────────────────────────────────────────────────────────┘

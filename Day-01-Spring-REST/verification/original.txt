@@ -1,0 +1,47 @@
+newman
+
+Day 01 - Student REST API
+
+→ Create Student
+  POST http://localhost:8080/students [201 Created, 270B, 214ms]
+  ✓  Status 201
+
+→ Get All Students
+  GET http://localhost:8080/students [200 OK, 267B, 39ms]
+  ✓  Status 200
+
+→ Get Student by ID
+  GET http://localhost:8080/students/101 [200 OK, 265B, 16ms]
+  ✓  Status 200
+
+→ Update Student
+  PUT http://localhost:8080/students/101 [200 OK, 265B, 28ms]
+  ✓  Status 200
+
+→ Delete Student
+  DELETE http://localhost:8080/students/101 [204 No Content, 112B, 9ms]
+  ✓  Status 204
+
+→ Verify Deleted
+  GET http://localhost:8080/students/101 [404 Not Found, 130B, 9ms]
+  ✓  Status 404
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                 6 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 578ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 406B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 9ms, max: 214ms, s.d.: 73ms] │
+└────────────────────────────────────────────────────────────────┘
