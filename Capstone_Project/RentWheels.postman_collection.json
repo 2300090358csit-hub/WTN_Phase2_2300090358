@@ -1,0 +1,557 @@
+{
+  "info": {
+    "name": "RentWheels \u2022 Local evaluation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Reject anonymous identity lookup",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Browse locations",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/locations",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Seed data present\",()=>pm.expect(d.length).above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Browse categories",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/categories",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Seed data present\",()=>pm.expect(d.length).above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Browse vehicles/featured",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/vehicles/featured",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Seed data present\",()=>pm.expect(d.length).above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@rentwheels.com\",\n  \"password\": \"{{customerPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"JWT issued\",()=>pm.expect(d.accessToken.split(\".\")).to.have.lengthOf(3)); pm.collectionVariables.set(\"customer\",d.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer \u2022 auth/me",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer \u2022 vehicles/1",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/vehicles/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer \u2022 bookings/me",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bookings/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer \u2022 notifications/me",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/notifications/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quote via Booking and Vehicle",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/pricing/estimate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": 1,\n  \"pickupDateTime\": \"{{pickup}}\",\n  \"returnDateTime\": \"{{dropoff}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[ \"pickup\", \"dropoff\" ].forEach((k,i)=>pm.variables.set(k,new Date(Date.now()+(i+3)*86400000).toISOString().slice(0,19)));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reserve Swift on a fresh local database",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/bookings",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": 1,\n  \"pickupLocationId\": 1,\n  \"returnLocationId\": 1,\n  \"pickupDateTime\": \"{{pickup}}\",\n  \"returnDateTime\": \"{{dropoff}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[ \"pickup\", \"dropoff\" ].forEach((k,i)=>pm.variables.set(k,new Date(Date.now()+(i+3)*86400000).toISOString().slice(0,19)));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.collectionVariables.set(\"bid\", d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create MOCK order",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/payments/orders",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "BOOK-{{bid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": \"{{bid}}\",\n  \"paymentMethod\": \"CARD\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Mock only\",()=>pm.expect(d.provider).to.eql(\"MOCK\")); pm.collectionVariables.set(\"order\", d.providerOrderId); pm.collectionVariables.set(\"payment\",\"pay_mock_\"+d.paymentId); pm.collectionVariables.set(\"sig\",d.mockSignatureHint);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify simulated payment",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/payments/verify",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"{{order}}\",\n  \"paymentId\": \"{{payment}}\",\n  \"signature\": \"{{sig}}\",\n  \"paymentMethod\": \"CARD\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read confirmed rental",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bookings/{{bid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Confirmed\",()=>pm.expect(d.status).to.eql(\"CONFIRMED\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read invoice",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/invoices/booking/{{bid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@rentwheels.com\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"JWT issued\",()=>pm.expect(d.accessToken.split(\".\")).to.have.lengthOf(3)); pm.collectionVariables.set(\"admin\",d.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify live Kafka connection",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/notifications/kafka/overview",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Broker connected\",()=>pm.expect(d.brokerConnected).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Send one local demo event",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/notifications/kafka/test-event",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"user-events\",\n  \"eventType\": \"USER_DEMO\",\n  \"title\": \"RentWheels evaluation\",\n  \"message\": \"Delivery check\",\n  \"userId\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Broker acknowledged\",()=>pm.expect(d.offset).at.least(0));pm.collectionVariables.set(\"ref\",d.key);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify consumed event",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/notifications/kafka/events?eventType=USER_DEMO",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const j=pm.response.json(); pm.test(\"Successful response\",()=>pm.expect(j.success).to.eql(true)); const d=j.data;",
+              "pm.test(\"Matching event delivered\",()=>pm.expect(d.some(e=>e.referenceId===pm.collectionVariables.get(\"ref\"))).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8080/api"
+    },
+    {
+      "key": "customerPassword",
+      "value": "Customer@12345"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Admin@12345"
+    }
+  ]
+}

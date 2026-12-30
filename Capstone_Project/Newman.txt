@@ -1,0 +1,129 @@
+(node:976) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+RentWheels • Local evaluation
+
+→ Reject anonymous identity lookup
+  GET http://127.0.0.1:8080/api/auth/me [401 Unauthorized, 297B, 135ms]
+  ✓  HTTP 401
+
+→ Browse locations
+  GET http://127.0.0.1:8080/api/locations [200 OK, 2.02kB, 136ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Seed data present
+
+→ Browse categories
+  GET http://127.0.0.1:8080/api/categories [200 OK, 1.49kB, 174ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Seed data present
+
+→ Browse vehicles/featured
+  GET http://127.0.0.1:8080/api/vehicles/featured [200 OK, 9.75kB, 966ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Seed data present
+
+→ Customer login
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 1.08kB, 1808ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  JWT issued
+
+→ Customer • auth/me
+  GET http://127.0.0.1:8080/api/auth/me [200 OK, 645B, 1390ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Customer • vehicles/1
+  GET http://127.0.0.1:8080/api/vehicles/1 [200 OK, 1.62kB, 1944ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Customer • bookings/me
+  GET http://127.0.0.1:8080/api/bookings/me [200 OK, 542B, 1168ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Customer • notifications/me
+  GET http://127.0.0.1:8080/api/notifications/me [200 OK, 542B, 1960ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Quote via Booking and Vehicle
+  POST http://127.0.0.1:8080/api/pricing/estimate [200 OK, 742B, 121ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Reserve Swift on a fresh local database
+  POST http://127.0.0.1:8080/api/bookings [201 Created, 1.56kB, 1147ms]
+  ✓  HTTP 201
+  ✓  Successful response
+
+→ Create MOCK order
+  POST http://127.0.0.1:8080/api/payments/orders [201 Created, 805B, 1668ms]
+  ✓  HTTP 201
+  ✓  Successful response
+  ✓  Mock only
+
+→ Verify simulated payment
+  POST http://127.0.0.1:8080/api/payments/verify [200 OK, 870B, 860ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Read confirmed rental
+  GET http://127.0.0.1:8080/api/bookings/1 [200 OK, 1.71kB, 161ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Confirmed
+
+→ Read invoice
+  GET http://127.0.0.1:8080/api/invoices/booking/1 [200 OK, 816B, 123ms]
+  ✓  HTTP 200
+  ✓  Successful response
+
+→ Admin login
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 1.07kB, 623ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  JWT issued
+
+→ Verify live Kafka connection
+  GET http://127.0.0.1:8080/api/notifications/kafka/overview [200 OK, 2.46kB, 764ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Broker connected
+
+→ Send one local demo event
+  POST http://127.0.0.1:8080/api/notifications/kafka/test-event [200 OK, 831B, 398ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Broker acknowledged
+
+→ Verify consumed event
+  GET http://127.0.0.1:8080/api/notifications/kafka/events?eventType=USER_DEMO [200 OK, 747B, 163ms]
+  ✓  HTTP 200
+  ✓  Successful response
+  ✓  Matching event delivered
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   1 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                  19 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                  19 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                   2 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                  47 │                   0 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 40.2s                                           │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 22.67kB (approx)                               │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 826ms [min: 121ms, max: 1960ms, s.d.: 658ms] │
+└─────────────────────────────────────────────────────────────────────┘
