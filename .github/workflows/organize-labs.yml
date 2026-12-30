@@ -1,0 +1,34 @@
+name: Organize Phase 2 lab folders
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/organize-labs.yml']
+permissions:
+  contents: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move and verify the 33 existing lab trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=Lab_Practice_Exercises
+          test ! -e "$root"
+          for n in $(seq -w 1 33); do
+            candidates=(Day-"$n"-*)
+            test "${#candidates[@]}" -eq 1
+            test -d "${candidates[0]}"
+          done
+          mkdir "$root"
+          git mv Day-[0-9][0-9]-* "$root/"
+          sed -i 's|(Day-01-Spring-REST/|(Lab_Practice_Exercises/Day-01-Spring-REST/|' README.md
+          printf '\n[Browse all 33 lab exercises](Lab_Practice_Exercises/)\n' >> README.md
+          git add README.md
+          tree=$(git write-tree)
+          for day in "$root"/Day-*; do
+            test "$(git rev-parse "HEAD:${day##*/}")" = "$(git rev-parse "$tree:$day")"
+          done
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Group Days 01-33 under Lab_Practice_Exercises'
+          git push origin HEAD:main
